@@ -1,0 +1,4 @@
+# Deprecated compatibility file.
+# Use the root .env.example as the canonical template for both:
+# - .env (docker-compose)
+# - .env.local (local app development)

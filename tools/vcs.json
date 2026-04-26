@@ -1,0 +1,5 @@
+{
+  "canonical": ".tools/github.json",
+  "name": "vcs",
+  "description": "Compatibility alias for GitHub VCS integration"
+}

@@ -1,0 +1,5 @@
+{
+  "canonical": ".tools/slack.json",
+  "name": "notifications",
+  "description": "Compatibility alias for notification integration"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "database",
+  "description": "Run read-only queries against the PostgreSQL (used as MLflow backend store) database",
+  "env_required": ["DATABASE_URL"],
+  "actions": [
+    { "id": "query", "description": "Run a SELECT query. Parameterized only — no string interpolation." },
+    { "id": "describe_table", "description": "Return schema for a named table" },
+    { "id": "list_tables", "description": "List all tables in the database" }
+  ],
+  "safety": {
+    "allow_writes": false,
+    "max_rows": 100,
+    "note": "This tool is read-only. For write operations, use the application service layer."
+  },
+  "mcp_equivalent": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-postgres"],
+    "env": { "DATABASE_URL": "${DATABASE_URL}" }
+  }
+}

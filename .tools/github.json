@@ -1,0 +1,18 @@
+{
+  "name": "github",
+  "description": "Interact with GitHub: read/create PRs, issues, comments, and repo metadata",
+  "env_required": ["GITHUB_TOKEN"],
+  "actions": [
+    { "id": "list_prs", "description": "List open pull requests" },
+    { "id": "get_pr_diff", "description": "Get the diff for a specific PR number" },
+    { "id": "create_pr_comment", "description": "Post a review comment on a PR" },
+    { "id": "list_issues", "description": "List open issues with optional label filter" },
+    { "id": "create_issue", "description": "Open a new issue with title and body" }
+  ],
+  "mcp_equivalent": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-github"],
+    "env": { "GITHUB_TOKEN": "${GITHUB_TOKEN}" }
+  }
+}

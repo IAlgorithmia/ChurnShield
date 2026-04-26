@@ -1,0 +1,97 @@
+# ============================================================
+# ChurnShield Configuration
+# ============================================================
+
+data:
+  raw_path: "data/raw/Telco-Customer-Churn.csv"
+  test_size: 0.2
+  random_state: 42
+
+features:
+  # Columns to drop before training
+  drop_columns:
+    - "customerID"
+  
+  # Target column
+  target: "Churn"
+  
+  # Binary yes/no columns (auto-detected, but listed for clarity)
+  binary_columns:
+    - "Partner"
+    - "Dependents"
+    - "PhoneService"
+    - "PaperlessBilling"
+  
+  # Multi-class columns to one-hot encode
+  categorical_columns:
+    - "gender"
+    - "MultipleLines"
+    - "InternetService"
+    - "OnlineSecurity"
+    - "OnlineBackup"
+    - "DeviceProtection"
+    - "TechSupport"
+    - "StreamingTV"
+    - "StreamingMovies"
+    - "Contract"
+    - "PaymentMethod"
+  
+  # Tenure bin edges (months)
+  tenure_bins: [0, 12, 24, 48, 72, 120]
+  tenure_labels: ["0-12", "12-24", "24-48", "48-72", "72+"]
+
+resampling:
+  method: "smote_enn"
+  smote_k_neighbors: 5
+  random_state: 42
+
+model:
+  # XGBoost hyperparameters
+  n_estimators: 300
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 3
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+  random_state: 42
+  
+  # Focal loss parameters
+  focal_loss:
+    alpha: 0.75  # Weight for minority class (churn)
+    gamma: 2.0   # Focusing parameter
+
+evaluation:
+  # Top-k% for precision calculation
+  top_k_percent: 5
+  # Threshold tuning metric
+  optimize_metric: "f1"
+
+cross_sell:
+  # Rule thresholds
+  high_risk_threshold: 0.7
+  medium_risk_threshold: 0.5
+  min_services_for_bundle: 3
+  score_weights:
+    churn_probability: 0.4
+    service_gap: 0.3
+    contract_flexibility: 0.2
+    tenure_stability: 0.1
+
+retrain:
+  # Sliding window configuration
+  train_window_months: 6
+  test_window_months: 1
+  min_accuracy_gate: 0.85
+  output_log: "outputs/reports/retrain_log.csv"
+
+mlflow:
+  experiment_name: "churnshield"
+  tracking_uri: "http://localhost:5000"
+  model_name: "churnshield-xgb"
+
+paths:
+  model_output: "outputs/models/xgb_churn_model.pkl"
+  plots_dir: "outputs/plots"
+  reports_dir: "outputs/reports"

@@ -1,0 +1,5 @@
+{
+  "canonical": ".tools/database.json",
+  "name": "database",
+  "description": "Compatibility alias for database integration"
+}

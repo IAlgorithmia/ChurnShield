@@ -1,0 +1,19 @@
+{
+  "name": "slack",
+  "description": "Send notifications and search messages in Slack",
+  "env_required": ["SLACK_BOT_TOKEN", "SLACK_TEAM_ID"],
+  "actions": [
+    { "id": "post_message", "description": "Post a message to a channel" },
+    { "id": "search_messages", "description": "Search messages by keyword" },
+    { "id": "list_channels", "description": "List public channels" }
+  ],
+  "mcp_equivalent": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-slack"],
+    "env": {
+      "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}",
+      "SLACK_TEAM_ID": "${SLACK_TEAM_ID}"
+    }
+  }
+}

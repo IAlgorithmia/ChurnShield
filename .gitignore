@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+
+# Build outputs
+dist/
+build/
+.next/
+frontend/.next/
+frontend/out/
+coverage/
+
+# Runtime artifacts
+outputs/
+mlartifacts/
+mlruns/
+*.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Agent local/session files
+.agent/config.local.json
+.agent/session.log
+PROGRESS.md
+
+# Keys and certificates
+*.pem
+
+# Data files
+data/raw/*.csv
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Notebook state
+.ipynb_checkpoints/

@@ -1,0 +1,11 @@
+{
+  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
+  "/page": "app/page.js",
+  "/login/page": "app/login/page.js",
+  "/(authenticated)/dashboard/page": "app/(authenticated)/dashboard/page.js",
+  "/(authenticated)/customers/page": "app/(authenticated)/customers/page.js",
+  "/(authenticated)/retraining/page": "app/(authenticated)/retraining/page.js",
+  "/(authenticated)/datasets/page": "app/(authenticated)/datasets/page.js",
+  "/(authenticated)/actions/page": "app/(authenticated)/actions/page.js",
+  "/(authenticated)/settings/page": "app/(authenticated)/settings/page.js"
+}
